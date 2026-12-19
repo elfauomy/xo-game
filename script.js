@@ -22,8 +22,8 @@ function findWinningLine() {
 
 function playTurn(event) {
   const cell = event.currentTarget;
-  const index = cells.indexOf(cell);
-  if (gameOver || board[index]) return;
+  const index = Number(cell.dataset.index);
+  if (!Number.isInteger(index) || index < 0 || index >= board.length || gameOver || board[index]) return;
 
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
