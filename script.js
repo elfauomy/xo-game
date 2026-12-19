@@ -5,11 +5,11 @@ const scoreX = document.querySelector('#score-x');
 const scoreO = document.querySelector('#score-o');
 const scoreDraw = document.querySelector('#score-draw');
 
-const winningLines = [
+const winningLines = Object.freeze([
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
   [0, 4, 8], [2, 4, 6]
-];
+]);
 
 let board = Array(9).fill('');
 let currentPlayer = 'X';
