@@ -5,11 +5,11 @@ const scoreX = document.querySelector('#score-x');
 const scoreO = document.querySelector('#score-o');
 const scoreDraw = document.querySelector('#score-draw');
 
-const winningLines = [
+const winningLines = Object.freeze([
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
   [0, 4, 8], [2, 4, 6]
-];
+]);
 
 let board = Array(9).fill('');
 let currentPlayer = 'X';
@@ -18,6 +18,10 @@ let scores = { X: 0, O: 0, draw: 0 };
 
 function findWinningLine() {
   return winningLines.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
+}
+
+function isDraw() {
+  return board.every(Boolean) && !findWinningLine();
 }
 
 function playTurn(event) {
@@ -38,11 +42,11 @@ function playTurn(event) {
     cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores[currentPlayer] += 1;
     updateScore();
-    statusText.textContent = `Player ${currentPlayer} wins!`;
+    statusText.textContent = `Player ${currentPlayer} wins with three in a row!`;
     return;
   }
 
-  if (board.every(Boolean)) {
+  if (isDraw()) {
     gameOver = true;
     cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores.draw += 1;
