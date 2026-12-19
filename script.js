@@ -20,6 +20,10 @@ function findWinningLine() {
   return winningLines.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
 }
 
+function isDraw() {
+  return board.every(Boolean) && !findWinningLine();
+}
+
 function playTurn(event) {
   const cell = event.currentTarget;
   const index = Number(cell.dataset.index);
@@ -42,7 +46,7 @@ function playTurn(event) {
     return;
   }
 
-  if (board.every(Boolean)) {
+  if (isDraw()) {
     gameOver = true;
     cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores.draw += 1;
