@@ -22,8 +22,8 @@ function findWinningLine() {
 
 function playTurn(event) {
   const cell = event.currentTarget;
-  const index = cells.indexOf(cell);
-  if (gameOver || board[index]) return;
+  const index = Number(cell.dataset.index);
+  if (!Number.isInteger(index) || index < 0 || index >= board.length || gameOver || board[index]) return;
 
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
@@ -35,6 +35,7 @@ function playTurn(event) {
   if (winningLine) {
     gameOver = true;
     winningLine.forEach((winningIndex) => cells[winningIndex].classList.add('winner'));
+    cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores[currentPlayer] += 1;
     updateScore();
     statusText.textContent = `Player ${currentPlayer} wins!`;
@@ -43,6 +44,7 @@ function playTurn(event) {
 
   if (board.every(Boolean)) {
     gameOver = true;
+    cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores.draw += 1;
     updateScore();
     statusText.textContent = "It's a draw!";
@@ -73,6 +75,7 @@ function restartGame() {
     cell.classList.remove('mark-x', 'mark-o', 'winner');
     cell.setAttribute('aria-label', `Row ${row}, column ${column}`);
   });
+  cells[0].focus();
 }
 
 cells.forEach((cell) => cell.addEventListener('click', playTurn));
