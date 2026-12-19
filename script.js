@@ -1,6 +1,7 @@
 const cells = [...document.querySelectorAll('.cell')];
 const statusText = document.querySelector('#game-status');
 const restartButton = document.querySelector('#restart-button');
+const resetScoreButton = document.querySelector('#reset-score-button');
 const scoreX = document.querySelector('#score-x');
 const scoreO = document.querySelector('#score-o');
 const scoreDraw = document.querySelector('#score-draw');
@@ -65,6 +66,12 @@ function updateScore() {
   scoreDraw.textContent = scores.draw;
 }
 
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScore();
+  restartGame();
+}
+
 function restartGame() {
   board = Array(9).fill('');
   currentPlayer = 'X';
@@ -84,3 +91,4 @@ function restartGame() {
 
 cells.forEach((cell) => cell.addEventListener('click', playTurn));
 restartButton.addEventListener('click', restartGame);
+resetScoreButton.addEventListener('click', resetScores);

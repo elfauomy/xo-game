@@ -131,6 +131,17 @@ h1 {
 }
 
 .restart-button:hover { transform: translateY(-1px); background: #353b59; }
+.reset-score-button {
+  margin: 10px 0 0 8px;
+  padding: 11px 18px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.reset-score-button:hover { background: #f8f9fc; }
 .footer-note { margin: 18px 0 0; color: var(--muted); font-size: .82rem; }
 
 @media (max-width: 380px) {
