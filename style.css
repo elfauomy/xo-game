@@ -142,3 +142,8 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.instructions { margin: -16px 0 22px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.cell:active:not(:disabled) { transform: scale(.97); }
+@media (hover: none) {
+  .cell:not(:disabled):hover { transform: none; }
+}
