@@ -38,7 +38,7 @@ function playTurn(event) {
     cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores[currentPlayer] += 1;
     updateScore();
-    statusText.textContent = `Player ${currentPlayer} wins!`;
+    statusText.textContent = `Player ${currentPlayer} wins with three in a row!`;
     return;
   }
 
