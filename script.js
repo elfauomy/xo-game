@@ -75,6 +75,7 @@ function restartGame() {
     cell.classList.remove('mark-x', 'mark-o', 'winner');
     cell.setAttribute('aria-label', `Row ${row}, column ${column}`);
   });
+  cells[0].focus();
 }
 
 cells.forEach((cell) => cell.addEventListener('click', playTurn));
