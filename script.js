@@ -35,6 +35,7 @@ function playTurn(event) {
   if (winningLine) {
     gameOver = true;
     winningLine.forEach((winningIndex) => cells[winningIndex].classList.add('winner'));
+    cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores[currentPlayer] += 1;
     updateScore();
     statusText.textContent = `Player ${currentPlayer} wins!`;
@@ -43,6 +44,7 @@ function playTurn(event) {
 
   if (board.every(Boolean)) {
     gameOver = true;
+    cells.forEach((boardCell) => { boardCell.disabled = true; });
     scores.draw += 1;
     updateScore();
     statusText.textContent = "It's a draw!";
