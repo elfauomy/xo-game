@@ -8,4 +8,4 @@ A two-player Tic-Tac-Toe game built with HTML, CSS, and JavaScript. Players take
 
 ## Live game
 
-The GitHub Pages link will be added after the public repository is created and Pages is enabled.
+[Play the live game](https://elfauomy.github.io/xo-game/)
